@@ -43,7 +43,7 @@ Run these checks in order. Any failure aborts the release.
    (cd mosaic-cli && cargo clippy --all-targets -- -D warnings)
    (cd mosaic-cli && PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH" cargo test)
    ```
-   This is deliberately the same set CI runs in `.github/workflows/ci.yml` — the release gate must not be weaker than CI, or you can tag a commit that CI would reject. Two things that look redundant but aren't: **both** clippy configurations are required (CLAUDE.md: the GUI-only default-feature build and the `test-api,cli` build lint differently, and a warning can exist in one and not the other), and `mosaic-cli` is a **separate crate** with its own clippy run and its own 34 tests — `cd src-tauri && cargo test` does not touch it.
+   This is deliberately the same set CI runs in `.github/workflows/ci.yml` — the release gate must not be weaker than CI, or you can tag a commit that CI would reject. Two things that look redundant but aren't: **both** clippy configurations are required (CLAUDE.md: the GUI-only default-feature build and the `test-api,cli` build lint differently, and a warning can exist in one and not the other), and `mosaic-cli` is a **separate crate** with its own clippy run and its own tests — `cd src-tauri && cargo test` does not touch it.
 
    The `--features test-api` run covers the plain `cargo test` unit tests as well, so there's no separate bare `cargo test` line. It also runs the integration tests that exercise real ffmpeg subprocesses. The `PATH` prefix is required on macOS because the default Homebrew `ffmpeg` bottle lacks libfreetype — the test suite needs `ffmpeg-full`. On Linux/Windows you can drop the `PATH` prefix; adapt if you're running this on a non-macOS machine.
 
