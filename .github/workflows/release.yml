@@ -93,7 +93,7 @@ jobs:
           rm $RUNNER_TEMP/certificate.p12
 
       - name: Build and publish Tauri bundles
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # macOS code signing + notarization (only used on macos-latest runner)
@@ -221,7 +221,7 @@ jobs:
           cat "${CLI_ARTIFACT}.sha256"
 
       - name: Upload CLI to release draft
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: |
             ${{ env.CLI_ARTIFACT }}
@@ -250,7 +250,7 @@ jobs:
           cat SHA256SUMS
 
       - name: Upload SHA256SUMS to draft release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: SHA256SUMS
           tag_name: ${{ github.ref_name }}
